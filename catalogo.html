@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch Pro — Videoteca</title>
+  <meta name="description" content="Veja todos os filmes cadastrados na sua videoteca pessoal CineMatch Pro.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+
+  <nav aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html" aria-label="CineMatch Pro">🎬 <span>Cine</span>Match Pro</a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Cadastro</a></li>
+        <li><a href="catalogo.html" class="active" aria-current="page">Videoteca</a></li>
+        <li><a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener noreferrer">Sugestões ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <section aria-labelledby="catalog-heading">
+        <div class="catalog-header">
+          <div>
+            <p class="section-label">Sua coleção</p>
+            <h1 class="section-title" id="catalog-heading" style="margin-bottom:0;">Videoteca Pessoal</h1>
+            <p style="color:var(--text-mid); font-size:.875rem; margin-top:6px;"><span id="total-filmes">0 filmes</span></p>
+          </div>
+          <div class="catalog-controls">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="search-input" placeholder="Buscar por título, gênero..." aria-label="Buscar filmes">
+            </div>
+            <select id="sort-select" aria-label="Ordenar filmes por">
+              <option value="data">Mais recentes</option>
+              <option value="titulo">A → Z</option>
+              <option value="nota">Melhor nota</option>
+              <option value="ano">Ano</option>
+            </select>
+            <a href="index.html" class="btn btn-primary">+ Novo</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="catalog-layout">
+
+        <section aria-labelledby="catalog-heading" aria-live="polite">
+          <div id="catalog-grid"></div>
+        </section>
+
+        <aside aria-label="Estatísticas da videoteca">
+          <h2 class="aside-title">📊 Estatísticas</h2>
+          <div class="stat-item">
+            <span class="stat-label">Total de filmes</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Minutos assistidos</span>
+            <span class="stat-value" id="stat-minutos">0 min</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Horas na tela</span>
+            <span class="stat-value" id="stat-horas">0.0 h</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Nota média</span>
+            <span class="stat-value" id="stat-nota">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Gênero favorito</span>
+            <span class="stat-value" id="stat-genero">—</span>
+          </div>
+          <div style="margin-top:24px;">
+            <a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%; display:flex; justify-content:center;">IMDb Top 250 ↗</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-trailer" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Trailer</h3>
+        <button id="modal-close" class="modal-close" aria-label="Fechar trailer">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="trailer-wrap">
+          <iframe id="trailer-iframe" src="" title="Trailer do filme" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><strong>CineMatch Pro</strong> — Atividade DEWFE · SENAI Ribeirão Preto · 2026</p>
+    </div>
+  </footer>
+
+  <script src="js/display.js"></script>
+</body>
+</html>
